@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Brand {
+  id            Int       @id @default(autoincrement())
+  domain        String    @unique
+  name          String?
+  about         String?
+  contactEmail  String?
+  contactPhone  String?
+  socials       Json?
+  important     Json?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  products      Product[]
+  policies      Policy[]
+  faqs          Faq[]
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  shopifyId BigInt?
+  handle    String?
+  title     String
+  vendor    String?
+  type      String?
+  url       String?
+  images    Json?
+  variants  Json?
+  Brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}
+
+model Policy {
+  id       Int     @id @default(autoincrement())
+  brandId  Int
+  key      String
+  url      String?
+  text     String?
+  Brand    Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}
+
+model Faq {
+  id       Int    @id @default(autoincrement())
+  brandId  Int
+  q        String
+  a        String
+  Brand    Brand  @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}

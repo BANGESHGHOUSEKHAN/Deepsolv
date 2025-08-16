@@ -1,0 +1,23 @@
+{
+  "name": "deepsolve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:dev": "prisma migrate dev",
+    "prisma:gen": "prisma generate"
+  },
+  "dependencies": {
+    "@fastify/swagger": "^8.14.0",
+    "@fastify/swagger-ui": "^1.10.2",
+    "@prisma/client": "^5.22.0",
+    "cheerio": "^1.0.0",
+    "fastify": "^4.28.1",
+    "got": "^14.4.1",
+    "p-limit": "^4.0.0",
+    "pino": "^9.1.0",
+    "prisma": "^5.17.0",
+    "zod": "^3.23.8"
+  }
+}
